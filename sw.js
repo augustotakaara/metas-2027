@@ -9,7 +9,7 @@
   IMPORTANTE: ao publicar uma versão nova do app, troque o número abaixo
   (v1 -> v2...). É isso que avisa o iPhone para buscar os arquivos novos.
 */
-const COPIA = 'metas2027-v2';
+const COPIA = 'metas2027-v3';
 
 const ARQUIVOS = [
   './',
@@ -17,10 +17,10 @@ const ARQUIVOS = [
   'logica.js',
   'app.js',
   'manifest.webmanifest',
-  'icone-180.png',
-  'icone-192.png',
-  'icone-512.png',
-  'icone-512-recorte.png',
+  'icone-180-v2.png',
+  'icone-192-v2.png',
+  'icone-512-v2.png',
+  'icone-512-recorte-v2.png',
 ];
 
 // Instalação: baixa tudo de uma vez. Se faltar um arquivo, não instala pela metade.
