@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Testes do Metas 2027</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    body { padding-bottom: 32px; }
+    .t-grupo { margin: 22px 2px 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--suave); }
+    .t-linha { display: flex; gap: 10px; padding: 6px 0; font-size: 15px; }
+    .t-linha + .t-linha { border-top: 1px solid var(--linha); }
+    .t-sinal { flex: none; width: 20px; font-weight: 700; color: var(--financeira); }
+    .t-falhou .t-sinal, .t-falhou .t-nome { color: var(--perigo); }
+    .t-detalhe { display: block; font-size: 13px; color: var(--suave); word-break: break-word; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="topo">
+      <div class="topo-texto">
+        <p class="sobre">Metas 2027</p>
+        <h1>Testes das regras</h1>
+      </div>
+    </header>
+    <div class="cartao resumo">
+      <p class="grande" id="placar">Rodando…</p>
+      <p class="pequeno">Esta página confere as contas do app com dados inventados, só na memória. Ela não lê nem altera o que você registrou.</p>
+    </div>
+    <div id="lista"></div>
+  </main>
+
+  <script src="logica.js"></script>
+  <script src="testes.js"></script>
+</body>
+</html>
