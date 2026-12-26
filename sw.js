@@ -9,7 +9,7 @@
   IMPORTANTE: ao publicar uma versão nova do app, troque o número abaixo
   (v1 -> v2...). É isso que avisa o iPhone para buscar os arquivos novos.
 */
-const COPIA = 'metas2027-v1';
+const COPIA = 'metas2027-v2';
 
 const ARQUIVOS = [
   './',
