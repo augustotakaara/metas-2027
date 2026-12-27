@@ -786,7 +786,7 @@
 
   // ---------- Este app: instalação e uso sem internet ----------
 
-  const VERSAO_DO_APP = '3'; // ao publicar uma versão nova, troque aqui e em sw.js
+  const VERSAO_DO_APP = '4'; // ao publicar uma versão nova, troque aqui e em sw.js
 
   function instalado() {
     return navigator.standalone === true ||

@@ -830,6 +830,10 @@
           if (Object.keys(feitos).length) m.feitos = feitos;
           else delete m.feitos;
         }
+        // Os outros campos do mês (peso, guardado, dívida) só valem se forem números.
+        Object.keys(m).forEach(function (campo) {
+          if (campo !== 'feitos' && !(typeof m[campo] === 'number' && isFinite(m[campo]))) delete m[campo];
+        });
       });
     }
 
@@ -842,7 +846,13 @@
 
     if (ehObjeto(d.ajustes) && ehObjeto(d.ajustes.metasMes)) {
       Object.keys(d.ajustes.metasMes).forEach(function (mes) {
-        if (!ehObjeto(d.ajustes.metasMes[mes])) delete d.ajustes.metasMes[mes];
+        const m = d.ajustes.metasMes[mes];
+        if (!/^\d{4}-\d{2}$/.test(mes) || !ehObjeto(m)) { delete d.ajustes.metasMes[mes]; return; }
+        // As metas do mês (guardar, peso...) só valem se forem números.
+        Object.keys(m).forEach(function (campo) {
+          if (!(typeof m[campo] === 'number' && isFinite(m[campo]))) delete m[campo];
+        });
+        if (!Object.keys(m).length) delete d.ajustes.metasMes[mes];
       });
     }
 
@@ -852,7 +862,7 @@
     return {
       ok: true,
       dados: dados,
-      exportadoEm: typeof arquivo.exportadoEm === 'string' ? arquivo.exportadoEm.slice(0, 10) : null,
+      exportadoEm: typeof arquivo.exportadoEm === 'string' && ehDia(arquivo.exportadoEm.slice(0, 10)) ? arquivo.exportadoEm.slice(0, 10) : null,
       resumo: L.resumoDosDados(dados),
     };
   };
